@@ -4,6 +4,7 @@ import * as cdk from "aws-cdk-lib/core";
 import * as sqs from "aws-cdk-lib/aws-sqs";
 import * as apigateway from "aws-cdk-lib/aws-apigateway";
 import * as lambdaBase from "aws-cdk-lib/aws-lambda";
+import { SqsEventSource } from "aws-cdk-lib/aws-lambda-event-sources";
 import { Construct } from "constructs";
 import path from "path";
 import { Function, Code } from "aws-cdk-lib/aws-lambda";
@@ -39,10 +40,11 @@ export class FirstSqsStack extends cdk.Stack {
       functionName: `${this.stackName}-ConsumerLambda`,
     });
 
-    consumerLambda.addEventSourceMapping("SQSEventSource", {
-      eventSourceArn: queue.queueArn,
-      batchSize: 1,
-    });
+    consumerLambda.addEventSource(
+      new SqsEventSource(queue, {
+        batchSize: 1,
+      }),
+    );
 
     // Set up API Gateway to trigger the Producer Lambda
     const api = new apigateway.RestApi(this, "OrdersAPI", {
