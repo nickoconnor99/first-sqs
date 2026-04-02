@@ -12,11 +12,11 @@ export const producer = async (event: APIGatewayProxyEvent): Promise<APIGatewayP
   try {
     const {orderId} = JSON.parse(event.body || '{}');
     const messageBody = JSON.stringify({ orderId, timestamp: new Date().toISOString() });
-    const command = new SendMessageCommand({
-      QueueUrl: QUEUE_URL,
-      MessageBody: messageBody,
-    });
-    await sqsClient.send(command);
+    // const command = new SendMessageCommand({
+    //   QueueUrl: QUEUE_URL,
+    //   MessageBody: messageBody,
+    // });
+    // await sqsClient.send(command);
     return {
       statusCode: 200,
       body: JSON.stringify({ message: 'Order placed successfully' }),
